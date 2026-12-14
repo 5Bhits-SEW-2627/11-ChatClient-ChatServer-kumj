@@ -135,7 +135,7 @@ class Program
                 return;
 
             if (!string.IsNullOrWhiteSpace(message))
-                BroadcastMessage($"[{serverUsername}]: {message}", null);
+                BroadcastMessage(ChatMessageFormatter.Format(serverUsername, message), null);
         }
     }
 
@@ -227,7 +227,7 @@ class Program
                     if (string.IsNullOrWhiteSpace(message))
                         continue;
 
-                    string fullMessage = $"[{username}]: {message}";
+                    string fullMessage = ChatMessageFormatter.Format(username, message);
                     byte[] data = Encoding.UTF8.GetBytes(fullMessage);
                     stream.Write(data, 0, data.Length);
                 }

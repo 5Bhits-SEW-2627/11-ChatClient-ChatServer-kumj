@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿
+using NUnit.Framework;
 
 public class ChatMessageFormatterTests
 {
@@ -14,5 +15,33 @@ public class ChatMessageFormatterTests
 
         // Assert
         Assert.That(result, Is.EqualTo("[Anna]: Hallo"));
+    }
+
+    [Test]
+    public void Format_ServerMaintenanceMessage()
+    {
+        // Arrange
+        string username = "Server";
+        string message = "Wartung ab 10 Uhr";
+
+        // Act
+        string result = ChatMessageFormatter.Format(username, message);
+
+        // Assert
+        Assert.That(result, Is.EqualTo("[Server]: Wartung ab 10 Uhr"));
+    }
+
+    [Test]
+    public void Format_EmilStatusMessage()
+    {
+        // Arrange
+        string username = "Emil";
+        string message = "Status: bereit";
+
+        // Act
+        string result = ChatMessageFormatter.Format(username, message);
+
+        // Assert
+        Assert.That(result, Is.EqualTo("[Emil]: Status: bereit"));
     }
 }
